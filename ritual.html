@@ -5,7 +5,7 @@
 <div id="status" role="status" class="status hidden"></div>
 <section id="home">
 <div class="card hero"><h2>我的定課</h2><p class="small">私人儀軌、經文與版本皆僅保存在此瀏覽器。</p><label for="profileSelect">選擇已保存定課</label><select id="profileSelect" class="wide"></select><div class="row" style="margin-top:10px"><button class="primary" id="startPractice">開始修持</button><button class="outline" id="editProfile">編輯</button></div></div>
-<div class="card"><h3>管理定課</h3><div class="row"><button class="gold" id="newProfile">新增定課</button><button class="outline" id="historyBtn">版本紀錄</button></div><label for="profileInput" class="small">匯入私人 JSON（支援 V1／V2）</label><input type="file" id="profileInput" accept=".json,application/json"><div class="row"><button class="outline" id="exportBtn">匯出目前版本</button></div></div>
+<div class="card"><h3>管理定課</h3><div class="row"><button class="gold" id="newProfile">新增定課</button><button class="outline" id="historyBtn">版本紀錄</button></div><button class="outline wide hidden" id="resumeDraft">繼續上次編輯草稿</button><label for="profileInput" class="small">匯入私人 JSON（支援 V1／V2）</label><input type="file" id="profileInput" accept=".json,application/json"><div class="row"><button class="outline" id="exportBtn">匯出目前版本</button></div></div>
 <div class="card"><h3>公開建議範本</h3><p id="templateStatus" class="small muted">尚無核定的公開範本；內容待審核後才會發布。</p><div id="templates"></div></div>
 <div class="card home-instrument-card"><div class="tap-area"><button class="instrument" data-tone="muyu"><img src="muyu_image.png" alt="">木魚</button><button class="instrument" data-tone="qing"><img src="qing_image.png" alt="">鳴磬</button></div></div>
 <div class="card"><h3>修持紀錄</h3><div id="logs" class="small"></div></div>

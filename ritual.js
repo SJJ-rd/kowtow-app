@@ -18,6 +18,7 @@ function home(){
  if(!db.length){const o=document.createElement('option');o.textContent='尚無已保存定課';o.value='';sel.append(o)}
  for(const p of db){const o=document.createElement('option');o.value=p.id;o.textContent=p.versions.at(-1).profile.title;sel.append(o)}
  if(!record())selected=db[0]?.id||'';sel.value=selected;
+ $('resumeDraft').classList.toggle('hidden',!read(DRAFT,null)?.draft);
  for(const name of ['startPractice','editProfile','historyBtn','exportBtn'])$(name).disabled=!record();
  const logs=$('logs');logs.replaceChildren();const l=read(LOG,[]);if(!l.length)logs.textContent='尚無紀錄。';
  for(const x of l.slice(0,10)){const p=document.createElement('p');p.textContent=new Date(x.date).toLocaleString('zh-TW')+'｜'+x.title+'｜本人確認完成';logs.append(p)}
@@ -85,4 +86,4 @@ $('previewSection').onclick=()=>launch(draft,'preview',si,Number($('previewSpeed
 let font=25;$('fontUp').onclick=()=>{$('runText').style.setProperty('--fs',(font=Math.min(42,font+2))+'px')};$('fontDown').onclick=()=>{$('runText').style.setProperty('--fs',(font=Math.max(18,font-2))+'px')};
 document.querySelectorAll('[data-tone]').forEach(b=>b.onclick=async()=>{try{await prepare();if(screen==='home')tone(b.dataset.tone)}catch(e){status(e.message)}});
 home();
-const old=read(DRAFT,null);if(old?.draft){const b=btn('繼續上次編輯草稿',()=>openEditor(old.draft,old.editId));$('profileInput').after(b)}
+$('resumeDraft').onclick=()=>{const old=read(DRAFT,null);if(old?.draft)openEditor(old.draft,old.editId)}
