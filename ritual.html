@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2c2c2c"><title>隨身道場 · 儀軌工作站</title><link rel="icon" href="favicon.png"><link rel="stylesheet" href="ritual.css"></head><body>
+<header><div class="wrap"><div><h1>隨身道場</h1><small>儀軌工作站</small></div></div></header>
+<main>
+<a class="legacy-link" href="index.html">返回原版叩首與法器</a>
+<div id="status" role="status" class="status hidden"></div>
+<section id="home">
+<div class="card hero"><h2>我的定課</h2><p class="small">私人儀軌、經文與版本皆僅保存在此瀏覽器。</p><label for="profileSelect">選擇已保存定課</label><select id="profileSelect" class="wide"></select><div class="row" style="margin-top:10px"><button class="primary" id="startPractice">開始修持</button><button class="outline" id="editProfile">編輯</button></div></div>
+<div class="card"><h3>管理定課</h3><div class="row"><button class="gold" id="newProfile">新增定課</button><button class="outline" id="historyBtn">版本紀錄</button></div><label for="profileInput" class="small">匯入私人 JSON（支援 V1／V2）</label><input type="file" id="profileInput" accept=".json,application/json"><div class="row"><button class="outline" id="exportBtn">匯出目前版本</button></div></div>
+<div class="card"><h3>公開建議範本</h3><p id="templateStatus" class="small muted">尚無核定的公開範本；內容待審核後才會發布。</p><div id="templates"></div></div>
+<div class="card home-instrument-card"><div class="tap-area"><button class="instrument" data-tone="muyu"><img src="muyu_image.png" alt="">木魚</button><button class="instrument" data-tone="qing"><img src="qing_image.png" alt="">鳴磬</button></div></div>
+<div class="card"><h3>修持紀錄</h3><div id="logs" class="small"></div></div>
+</section>
+<section id="editor" class="hidden">
+<div class="card"><div class="row"><h2>儀軌編輯器</h2><button class="outline auto" id="editorBack">返回</button></div><label for="editTitle">名稱</label><input id="editTitle" class="wide" maxlength="120"><label for="editRevision">版本說明</label><input id="editRevision" class="wide" maxlength="120"><p class="notice">修改只作用於草稿。儲存後建立新版本，不覆蓋舊版。</p></div>
+<div class="card"><h3>段落順序</h3><div id="sections" class="editor-list"></div><button id="addSection" class="outline wide">＋ 新增段落</button></div>
+<div class="card"><h3>編輯段落</h3><div id="sectionFields"></div><h3>法器與提示事件順序</h3><div id="events" class="editor-list"></div><button id="addEvent" class="outline wide">＋ 新增事件</button><div id="eventFields"></div></div>
+<div class="card"><h3>試播與驗證</h3><div id="planSummary" class="small"></div><label for="previewSpeed">預演速度</label><select id="previewSpeed"><option value="1">正常 1x</option><option value="15">快轉 15x（無聲）</option></select><div class="row"><button id="previewSection" class="outline">單段試播</button><button id="previewAll" class="outline">完整預演</button></div></div>
+<div class="bottom"><button class="primary wide" id="saveVersion">儲存新版本</button></div>
+</section>
+<section id="history" class="hidden"><div class="card"><div class="row"><h2>歷史版本</h2><button class="outline auto" id="historyBack">返回</button></div><div id="versions"></div></div></section>
+<section id="runner" class="hidden"><div class="card"><span class="eyebrow" id="runMode"></span><h2 id="runTitle"></h2><div id="runPos" class="small"></div><div class="bar"><div id="runProgress"></div></div><h3 id="runSection"></h3><div id="runText" class="ritual-text"></div><div class="row"><button class="outline" id="fontDown">字級 −</button><button class="outline" id="fontUp">字級 ＋</button></div></div><div class="card"><div id="runEvent" class="counter"></div><div class="row"><button id="advance" class="primary hidden">本人確認，繼續</button><button id="pauseRun" class="gold">暫停</button><button id="stopRun" class="danger">停止</button></div><p id="runNotice" class="notice"></p></div></section>
+</main><script src="ritual-core.js"></script><script src="ritual.js"></script></body></html>

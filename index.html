@@ -47,6 +47,10 @@
         /* 特殊模式按鈕樣式 */
         #thousand-btn { background: linear-gradient(45deg, #d4af37, #f9d976); color: #4a3b00; }
         #guian-btn { background: linear-gradient(45deg, #6a1b9a, #9c27b0); color: #ffffff; }
+    /* V2: only the new route and small-screen overflow adjustment. */
+        .ritual-entry { display: block; margin: 14px 0 0; padding: 10px; border-radius: 8px; border: 1px solid #ffcf40; color: #ffcf40; font-weight: bold; text-decoration: none; }
+        body { height: auto; min-height: 100vh; min-height: 100dvh; box-sizing: border-box; padding: 10px; overflow-y: auto; overflow-x: hidden; }
+        .container { box-sizing: border-box; width: min(370px, 100%); }
     </style>
 </head>
 <body>
@@ -116,7 +120,9 @@
                 <span id="float-qing" class="floating-label">鳴磬</span>
             </div>
         </div>
+        <a class="ritual-entry" href="ritual.html">修持模式與個人定課</a>
     </div>
     <script src="script.js"></script>
 </body>
 </html>
+
