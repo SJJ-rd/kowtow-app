@@ -10,7 +10,7 @@ const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 const record=()=>db.find(x=>x.id===selected), latest=()=>record()?.versions?.at(-1)?.profile;
 const EMPTY={schemaVersion:2,title:'新定課',revision:'初版',steps:[{title:'新段落',text:'',repeat:1,events:[{type:'confirm',label:'依文確認',count:1}]}]};
 const labels={muyu:'木魚',qing:'鳴磬',wait:'靜默等待',confirm:'人工確認'};
-const approvedTemplates=Object.freeze([]); // Only reviewed, explicitly authorized releases belong here.
+const approvedTemplates=window.RitualTemplates||Object.freeze([]);
 function btn(text,fn,cls='outline'){const b=document.createElement('button');b.textContent=text;b.className=cls;b.onclick=fn;return b}
 function show(s){screen=s;for(const k of ['home','editor','history','runner'])$(k).classList.toggle('hidden',k!==s)}
 function home(){
@@ -22,8 +22,8 @@ function home(){
  for(const name of ['startPractice','editProfile','historyBtn','exportBtn'])$(name).disabled=!record();
  const logs=$('logs');logs.replaceChildren();const l=read(LOG,[]);if(!l.length)logs.textContent='尚無紀錄。';
  for(const x of l.slice(0,10)){const p=document.createElement('p');p.textContent=new Date(x.date).toLocaleString('zh-TW')+'｜'+x.title+'｜本人確認完成';logs.append(p)}
- $('templates').replaceChildren();for(const p of approvedTemplates){const box=document.createElement('div');box.className='version-row';box.textContent=p.title+'（唯讀）';box.append(btn('複製為私人定課',()=>openEditor(C.clone(p),null)));$('templates').append(box)}
- if(approvedTemplates.length)$('templateStatus').textContent='公開版唯讀，複製後可私人修改。';
+ $('templates').replaceChildren();for(const p of approvedTemplates){const box=document.createElement('div');box.className='version-row';box.textContent=p.title+'（唯讀）';const details=document.createElement('details');const sum=document.createElement('summary');sum.textContent='查看完整 20 段建議儀軌';details.append(sum);for(const step of p.steps){const h=document.createElement('h3');h.textContent=step.title;const body=document.createElement('p');body.style.whiteSpace='pre-wrap';body.textContent=step.text;details.append(h,body)}box.append(details,btn('複製為私人定課',()=>openEditor(C.clone(p),null)));$('templates').append(box)}
+ if(approvedTemplates.length)$('templateStatus').textContent='公開建議格式，非正式佛規禮節之統一規定。經文版本及傳承適用性請依道場指導；禮拜、遍數、法器與節奏可於私人副本中調整。';
 }
 function openEditor(p,owner){draft=C.clone(p);editId=owner;si=0;ei=0;show('editor');renderEditor()}
 function stash(){write(DRAFT,{draft,editId});summary()}
